@@ -33,13 +33,40 @@ _No feature entries yet._
 Implementation work: building, fixing, cleaning up and improving what exists.
 One entry per piece of work, each with why, when and timeline as above.
 
-- [ ] **Codebase cleanup, tech-debt removal and optimisation** — clean up this
-  codebase end to end: remove dead code, duplication and accumulated technical
-  debt from past iterations; check that everything still works and is aligned
-  (build, tests, lint, docs vs behaviour); optimise for better and faster
-  running where it is safe to do so. Record what was changed and verified in
-  this file and `CHANGELOG.md`, tick this box, and only then merge the pull
-  request that introduced this task. Do not merge it before the cleanup is done.
+- [ ] **Standardise remaining 21 unpadded LeetCode directories** — rename
+  legacy non-overlapping `<N>-<slug>/` directories (e.g. `100-same-tree/`,
+  `15-3sum/`) to 4-digit zero-padded `NNNN-<slug>/` if a future cleanup pass
+  wants full naming consistency across all LeetCode directories.
+  - **Why:** LeetHub v1 and v2 used different number padding; the 13
+    overlapping pairs were consolidated on 2026-12-29, leaving 21 unpadded
+    non-overlapping directories.
+  - **When:** next time this repo is reorganised or indexed by script.
+  - **Timeline:** single small PR (under 30 minutes).
+
+- [ ] **Backfill or prune 23 README-only problem directories** — decide whether
+  to add the missing solution code or remove the 23 directories (10 LeetCode,
+  13 GFG) that only contain `README.md`.
+  - **Why:** LeetHub/GFG synced problem statements without solution files for
+    these entries.
+  - **When:** next time the owner reviews solved problems.
+  - **Timeline:** optional incremental cleanup.
+
+## Completed
+
+- [x] **Codebase cleanup, tech-debt removal and optimisation** (done
+  `2026-12-29`) — removed all 101 empty LeetHub placeholder `NOTES.md` files
+  (containing only a zero-width space `\u200b`) and the 6 empty directories
+  left behind; consolidated all 13 overlapping unpadded/zero-padded LeetCode
+  directory pairs into canonical `NNNN-<slug>/` without losing any unique
+  `.cpp` or `README.md` (moved missing `README.md` for `#26`, `#35`, `#704`
+  and missing `.cpp` for `#121`, `#191`; kept cleaner 1-indexed binary search
+  for `#278` and optimal `O(log n)` binary search for `#704` with dead
+  commented-out code removed); added `.gitignore`, `CLAUDE.md`, `GEMINI.md`,
+  `CHANGELOG.md`, `docs/decisions.md`, and `docs/prompts/`; updated
+  `README.md` and `AGENTS.md` with accurate verified counts and conventions.
+  - **Verified:** `clang++ -std=c++17 -fsyntax-only` syntax check passed on
+    **208/211** `.cpp` files (remaining 3 are GFG files using GCC extensions
+    `__gcd` or VLA initialization); zero secrets or files > 5 MB found.
   - **Why:** every idea here has gone through multiple iterations and changes
     without a dedicated cleanup pass, so debt and misalignment accumulate.
   - **When:** before the next feature iteration on this repo, or whenever an
